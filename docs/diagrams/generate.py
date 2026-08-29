@@ -1,15 +1,31 @@
 """Render one SVG architecture diagram per stage into docs/diagrams/.
 
-The layout is declared here rather than derived from `graph_spec` because the specs
-carry no coordinates, and hand-placed nodes read far better in documentation than
-anything an auto-layout produces at this size.
+    python docs/diagrams/generate.py
+
+Only the *layout* is declared here. Node labels, kinds and every edge come from each
+stage's own `graph_spec`, because the alternative - restating them - is how four of these
+diagrams silently came to disagree with the code they documented.
+
+So each stage supplies nothing but a (column, row) per spec node id, and `stage()` refuses
+to render if those ids are not exactly the spec's: a renamed or added node fails loudly
+here instead of producing a plausible, wrong picture.
+
+Boxes for things built ahead of time (the RAPTOR tree, the entity graph, the vector store)
+are the one exception. They are not runtime nodes and deliberately do not appear in
+`graph_spec`, so they are passed in as `extras` and drawn in a distinct colour.
 """
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 OUT = Path(__file__).parent
+sys.path.insert(0, str(OUT.parent.parent))
+
+from backend.architectures.registry import all_architectures  # noqa: E402
+
+SPECS = {a.id: a.describe() for a in all_architectures()}
 
 W, H = 208, 52          # node box
 RX = 10                 # node corner radius
@@ -63,13 +79,11 @@ def icon(kind: str, cx: float, cy: float, c: str) -> str:
     return f'<path d="M{cx-6} {cy} L{cx-1.5} {cy+4.5} L{cx+6.5} {cy-4.5}" {s}/>'
 
 
-_SHIFT = 0.0  # per-diagram column offset, used to centre the drawing on its canvas
-
-
 class Node:
-    def __init__(self, nid: str, label: str, kind: str, col: float, row: float):
+    def __init__(self, nid: str, label: str, kind: str, col: float, row: float,
+                 shift: float = 0.0, step: float = 250):
         self.id, self.label, self.kind = nid, label, kind
-        self.cx = 150 + (col + _SHIFT) * 250
+        self.cx = 150 + (col + shift) * step
         self.cy = 120 + row * 96
 
     @property
@@ -144,7 +158,7 @@ def legend(kinds: list[str], x: float, y: float) -> str:
 
 
 def render(vid: str, name: str, tagline: str, nodes: list[Node],
-           edges: list[tuple], width: int, height: int, planned: bool = False) -> None:
+           edges: list[tuple], width: int, height: int) -> None:
     kinds, seen = [], set()
     for n in nodes:
         if n.kind not in seen:
@@ -154,12 +168,6 @@ def render(vid: str, name: str, tagline: str, nodes: list[Node],
 
     body = "\n".join(edge(*e) for e in edges) + "\n" + "\n".join(n.svg() for n in nodes)
     note = ('dashed = conditional branch' if any(len(e) > 3 and e[3] for e in edges) else '')
-    badge = ''
-    if planned:
-        bx = 52 + 11.2 * len(f"{vid.upper()} \u00b7 {name}")
-        badge = (f'<rect x="{bx}" y="30" width="128" height="20" rx="10" fill="#fef3c7" stroke="#fde68a"/>'
-                 f'<text x="{bx + 64}" y="44" text-anchor="middle" font-size="10" font-weight="700" '
-                 f'letter-spacing="0.6" fill="#b45309">PLANNED STAGE</text>')
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" font-family="{FONT}">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -171,7 +179,6 @@ def render(vid: str, name: str, tagline: str, nodes: list[Node],
   </defs>
   <rect width="{width}" height="{height}" fill="#ffffff"/>
   <text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">{vid.upper()} &#183; {name}</text>
-  {badge}
   <text x="40" y="68" font-size="12.5" fill="#64748b">{tagline}</text>
   <path d="M40 {height - 52} H{width - 40}" stroke="#e2e8f0" stroke-width="1"/>
   {legend(order, 40, height - 30)}
@@ -181,229 +188,215 @@ def render(vid: str, name: str, tagline: str, nodes: list[Node],
     (OUT / f"{vid}.svg").write_text(svg, encoding="utf-8")
 
 
-# --- v1 ----------------------------------------------------------------------
-_SHIFT = 0.7
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 0, 0),
-    ("embed", "Embed query", "process", 0, 1),
-    ("search", "Top-k vector search", "retrieval", 0, 2),
-    ("stuff", "Stuff context", "process", 0, 3),
-    ("generate", "Generate", "llm", 0, 4),
-    ("answer", "Answer", "output", 0, 5),
-]}
-render("v1", "Vanilla RAG", "Embed, top-k cosine, stuff the prompt, generate.", list(n.values()), [
-    (n["query"], n["embed"]), (n["embed"], n["search"]),
-    (n["search"], n["stuff"], "k chunks"), (n["stuff"], n["generate"]),
-    (n["generate"], n["answer"]),
-], 620, 700)
+def stage(vid: str, positions: dict[str, tuple[float, float]], *, width: int, height: int,
+          shift: float = 0.0, step: float = 250,
+          extras: tuple[tuple[str, str, str, float, float], ...] = (),
+          extra_edges: tuple[tuple[str, str, str], ...] = (),
+          routes: dict[tuple[str, str], tuple[str, float]] | None = None) -> None:
+    """Draw one stage from its own graph_spec, positioned by `positions`.
 
-# --- v2 ----------------------------------------------------------------------
-_SHIFT = 0.3
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 0.5, 0),
-    ("hyde", "HyDE expansion", "llm", 0, 1),
-    ("dense", "Dense search", "retrieval", 0, 2),
-    ("bm25", "BM25 search", "retrieval", 1, 2),
-    ("fuse", "RRF fusion", "process", 0.5, 3),
-    ("rerank", "Cross-encoder rerank", "process", 0.5, 4),
-    ("compress", "Contextual compression", "process", 0.5, 5),
-    ("generate", "Generate", "llm", 0.5, 6),
-    ("answer", "Answer", "output", 0.5, 7),
-]}
-render("v2", "Advanced RAG", "HyDE query expansion, hybrid dense+BM25 fusion, cross-encoder rerank, compression.",
-       list(n.values()), [
-    (n["query"], n["hyde"]), (n["query"], n["bm25"], "raw terms"),
-    (n["hyde"], n["dense"], "hypothetical doc"),
-    (n["dense"], n["fuse"]), (n["bm25"], n["fuse"]),
-    (n["fuse"], n["rerank"]), (n["rerank"], n["compress"]),
-    (n["compress"], n["generate"]), (n["generate"], n["answer"]),
-], 700, 890)
+    `positions` maps spec node id -> (column, row) and must cover the spec exactly.
+    `extras` are prebuilt-artifact boxes (id, label, kind, col, row) that are not runtime
+    nodes; `extra_edges` connects them as (extra_id, spec_node_id, label).
+    `routes` overrides the path taken by a spec edge, keyed (source, target) -> (side,
+    clearance), which loops need so they do not run straight through the boxes between.
+    """
+    spec = SPECS[vid]
+    graph = spec["graph"]
+    declared = {n["id"] for n in graph["nodes"]}
 
-# --- v3 ----------------------------------------------------------------------
-_SHIFT = 0.25
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 0.5, 0),
-    ("gate_retrieve", "Retrieve?", "decision", 0.5, 1),
-    ("hyde", "HyDE expansion", "llm", 0, 2),
-    ("dense", "Dense search", "retrieval", 0, 3),
-    ("bm25", "BM25 search", "retrieval", 1, 3),
-    ("fuse", "RRF fusion", "process", 0.5, 4),
-    ("rerank", "Cross-encoder rerank", "process", 0.5, 5),
-    ("compress", "Contextual compression", "process", 0.5, 6),
-    ("grade", "Grade each passage", "decision", 0.5, 7),
-    ("generate", "Generate draft", "llm", 0.5, 8),
-    ("gate_support", "Is it supported?", "decision", 0.5, 9),
-    ("regenerate", "Grounded rewrite", "llm", 1, 10),
-    ("answer", "Answer", "output", 0.5, 11),
-]}
-render("v3", "Self-RAG", "Reflection gates: retrieve-or-not, per-passage relevance, and a support check that can force a rewrite.",
-       list(n.values()), [
-    (n["query"], n["gate_retrieve"]),
-    (n["gate_retrieve"], n["hyde"], "yes", True),
-    (n["gate_retrieve"], n["generate"], "no", True, "right", 150),
-    (n["hyde"], n["dense"]), (n["hyde"], n["bm25"]),
-    (n["dense"], n["fuse"]), (n["bm25"], n["fuse"]),
-    (n["fuse"], n["rerank"]), (n["rerank"], n["compress"]),
-    (n["compress"], n["grade"]), (n["grade"], n["generate"]),
-    (n["generate"], n["gate_support"]),
-    (n["gate_support"], n["regenerate"], "unsupported", True),
-    (n["gate_support"], n["answer"], "supported", True),
-    (n["regenerate"], n["answer"]),
-], 720, 1275)
+    missing, unknown = declared - positions.keys(), positions.keys() - declared
+    if missing or unknown:
+        raise SystemExit(
+            f"{vid}: layout disagrees with graph_spec.\n"
+            f"  spec nodes with no position: {sorted(missing) or 'none'}\n"
+            f"  positions for unknown nodes: {sorted(unknown) or 'none'}\n"
+            f"  (update the layout in this file, or the graph_spec in "
+            f"backend/architectures/)"
+        )
 
-# --- v4 ----------------------------------------------------------------------
-_SHIFT = 0.08
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 1, 0),
-    ("hyde", "HyDE expansion", "llm", 1, 1),
-    ("dense", "Dense search", "retrieval", 0.5, 2),
-    ("bm25", "BM25 search", "retrieval", 1.5, 2),
-    ("fuse", "RRF fusion", "process", 1, 3),
-    ("rerank", "Cross-encoder rerank", "process", 1, 4),
-    ("compress", "Contextual compression", "process", 1, 5),
-    ("evaluate", "Retrieval evaluator", "decision", 1, 6),
-    ("strips", "Knowledge strips", "process", 0, 7),
-    ("web", "Web fallback", "tool", 2, 7),
-    ("generate", "Generate", "llm", 1, 8),
-    ("answer", "Answer", "output", 1, 9),
-]}
-render("v4", "Corrective RAG", "Grade the whole retrieval, then act: strip filtering, and web fallback when the corpus falls short.",
-       list(n.values()), [
-    (n["query"], n["hyde"]), (n["hyde"], n["dense"]), (n["hyde"], n["bm25"]),
-    (n["dense"], n["fuse"]), (n["bm25"], n["fuse"]),
-    (n["fuse"], n["rerank"]), (n["rerank"], n["compress"]),
-    (n["compress"], n["evaluate"]),
-    (n["evaluate"], n["strips"], "ambiguous", True),
-    (n["evaluate"], n["generate"], "correct", True),
-    (n["evaluate"], n["web"], "incorrect", True),
-    (n["strips"], n["generate"]), (n["web"], n["generate"]),
-    (n["generate"], n["answer"]),
-], 840, 1085)
+    nodes = {
+        n["id"]: Node(n["id"], n["label"], n["kind"], *positions[n["id"]], shift, step)
+        for n in graph["nodes"]
+    }
+    for eid, label, kind, col, row in extras:
+        nodes[eid] = Node(eid, label, kind, col, row, shift, step)
 
-# --- v5 ----------------------------------------------------------------------
-_SHIFT = 0.15
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 0.5, 0),
-    ("hyde", "HyDE expansion", "llm", 0, 1),
-    ("dense", "Dense search", "retrieval", 0, 2),
-    ("bm25", "BM25 search", "retrieval", 1, 2),
-    ("fuse", "RRF fusion", "process", 0.5, 3),
-    ("rerank", "Cross-encoder rerank", "process", 0.5, 4),
-    ("compress", "Contextual compression", "process", 0.5, 5),
-    ("sentence", "Draft next sentence", "llm", 0.5, 6),
-    ("confidence", "Confidence check", "decision", 0.5, 7),
-    ("retrieve_more", "Mid-generation retrieval", "retrieval", 1.35, 8),
-    ("revise", "Rewrite sentence", "llm", 1.35, 9),
-    ("answer", "Answer", "output", 0.5, 10),
-]}
-render("v5", "FLARE", "Generate sentence by sentence; when confidence drops, stop and retrieve before continuing.",
-       list(n.values()), [
-    (n["query"], n["hyde"]), (n["query"], n["bm25"]),
-    (n["hyde"], n["dense"]),
-    (n["dense"], n["fuse"]), (n["bm25"], n["fuse"]),
-    (n["fuse"], n["rerank"]), (n["rerank"], n["compress"]),
-    (n["compress"], n["sentence"]),
-    (n["confidence"], n["retrieve_more"], "low confidence", True),
-    (n["retrieve_more"], n["revise"]),
-    (n["sentence"], n["confidence"]),
-    (n["confidence"], n["answer"], "done", True),
-    (n["revise"], n["sentence"], "continue", False, "right"),
-], 760, 1180)
+    routes = routes or {}
+    edges: list[tuple] = []
+    for e in graph["edges"]:
+        a, b = nodes[e["source"]], nodes[e["target"]]
+        side, clearance = routes.get((e["source"], e["target"]), ("auto", 46))
+        edges.append((a, b, e["label"], e["conditional"], side, clearance))
+    for src, dst, label in extra_edges:
+        edges.append((nodes[src], nodes[dst], label))
 
-# --- v6 ----------------------------------------------------------------------
-_SHIFT = 0.05
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 0.5, 0),
-    ("tree", "Cluster + summarise tree", "index", 1.5, 1),
-    ("hyde", "Embed query", "process", 0.5, 1),
-    ("search", "Collapsed-tree search", "retrieval", 0.5, 2),
-    ("collapse", "Level attribution", "process", 0.5, 3),
-    ("rerank", "Cross-encoder rerank", "process", 0.5, 4),
-    ("generate", "Generate", "llm", 0.5, 5),
-    ("answer", "Answer", "output", 0.5, 6),
-]}
-render("v6", "RAPTOR", "Recursive clustering and summarisation build a tree; retrieval can pull leaves or summaries.",
-       list(n.values()), [
-    (n["query"], n["hyde"]), (n["hyde"], n["search"]),
-    (n["tree"], n["search"], "built offline"),
-    (n["search"], n["collapse"]), (n["collapse"], n["rerank"]),
-    (n["rerank"], n["generate"]), (n["generate"], n["answer"]),
-], 740, 800)
+    render(vid, spec["name"], spec["tagline"], list(nodes.values()), edges, width, height)
 
-# --- v7 ----------------------------------------------------------------------
-_SHIFT = 0.8
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 0.5, 0),
-    ("vectors", "Vector store", "index", -0.7, 1),
-    ("entities", "Entity match", "retrieval", 0.5, 1),
-    ("graph", "Entity + relation graph", "index", 1.7, 1),
-    ("local", "Graph traversal (2 hops)", "retrieval", 0, 2),
-    ("globl", "Community summaries", "retrieval", 1, 2),
-    ("fuse", "Fuse local + global + flat", "process", 0.5, 3),
-    ("rerank", "Cross-encoder rerank", "process", 0.5, 4),
-    ("generate", "Generate", "llm", 0.5, 5),
-    ("answer", "Answer", "output", 0.5, 6),
-]}
-render("v7", "GraphRAG", "Entities and relations extracted at ingestion; queries traverse the graph instead of a flat index.",
-       list(n.values()), [
-    (n["query"], n["entities"]),
-    (n["entities"], n["local"]), (n["entities"], n["globl"]),
-    (n["vectors"], n["local"], "built offline"),
-    (n["graph"], n["globl"], "built offline"),
-    (n["local"], n["fuse"]), (n["globl"], n["fuse"]),
-    (n["fuse"], n["rerank"]), (n["rerank"], n["generate"]),
-    (n["generate"], n["answer"]),
-], 960, 800)
 
-# --- v8 ----------------------------------------------------------------------
-_SHIFT = 0.3
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 0.8, 0),
-    ("plan", "Planner", "llm", 0.8, 1),
-    ("vector", "Vector / tree search", "retrieval", -0.2, 2),
-    ("graphq", "Graph query", "tool", 0.8, 2),
-    ("web", "Web search / calculator", "tool", 1.8, 2),
-    ("observe", "Observation buffer", "process", 0.8, 3),
-    ("enough", "Finish or replan?", "decision", 0.8, 4),
-    ("synth", "Synthesise answer", "llm", 0.8, 5),
-    ("answer", "Answer", "output", 0.8, 6),
-]}
-render("v8", "Agentic RAG", "The model plans, picks a tool per step, and loops until it decides it has enough evidence.",
-       list(n.values()), [
-    (n["query"], n["plan"]),
-    (n["plan"], n["vector"], "", True),
-    (n["plan"], n["graphq"], "one tool per step", True),
-    (n["plan"], n["web"], "", True),
-    (n["vector"], n["observe"]), (n["graphq"], n["observe"]), (n["web"], n["observe"]),
-    (n["observe"], n["enough"]),
-    (n["enough"], n["plan"], "no, replan", True, "right", 275),
-    (n["enough"], n["synth"], "yes", True),
-    (n["synth"], n["answer"]),
-], 920, 800)
+# --- v1 -----------------------------------------------------------------------
+stage("v1", {
+    "query": (0, 0),
+    "embed": (0, 1),
+    "search": (0, 2),
+    "stuff": (0, 3),
+    "generate": (0, 4),
+    "answer": (0, 5),
+}, shift=0.7, width=620, height=700)
 
-# --- v9 ----------------------------------------------------------------------
-_SHIFT = 0.25
-n = {k: Node(k, l, kd, c, r) for k, l, kd, c, r in [
-    ("query", "Query", "input", 0.8, 0),
-    ("router", "Router agent", "decision", 0.8, 1),
-    ("retriever", "Retriever agent", "retrieval", 0, 2),
-    ("tools", "Strategy per question type", "index", 1.6, 2),
-    ("guard", "Prompt-injection guardrail", "decision", 0.8, 3),
-    ("grader", "Grader agent", "decision", 0.8, 4),
-    ("synth", "Synthesiser agent", "llm", 0.8, 5),
-    ("critic", "Critic agent", "decision", 0.8, 6),
-    ("answer", "Answer", "output", 0.8, 7),
-]}
-render("v9", "Modular / Multi-Agent RAG", "Specialised agents on a graph, with a guardrail on retrieved content and a critic that overrules a poisoned consensus.",
-       list(n.values()), [
-    (n["query"], n["router"]),
-    (n["router"], n["retriever"], "route", True),
-    (n["tools"], n["retriever"], "flat / tree / graph"),
-    (n["retriever"], n["guard"]),
-    (n["guard"], n["grader"], "clean passages"),
-    (n["grader"], n["synth"]),
-    (n["synth"], n["critic"]),
-    (n["critic"], n["answer"], "approved or corrected", True),
-], 850, 900)
+# --- v2 -----------------------------------------------------------------------
+stage("v2", {
+    "query": (0.5, 0),
+    "hyde": (0, 1),
+    "dense": (0, 2),
+    "bm25": (1, 2),
+    "fuse": (0.5, 3),
+    "rerank": (0.5, 4),
+    "compress": (0.5, 5),
+    "generate": (0.5, 6),
+    "answer": (0.5, 7),
+}, shift=0.3, width=700, height=890)
 
-print("wrote", ", ".join(sorted(p.name for p in OUT.glob("v*.svg"))))
+# --- v3 -----------------------------------------------------------------------
+stage("v3", {
+    "query": (0.5, 0),
+    "gate_retrieve": (0.5, 1),
+    "hyde": (0, 2),
+    "dense": (0, 3),
+    "bm25": (1, 3),
+    "fuse": (0.5, 4),
+    "rerank": (0.5, 5),
+    "compress": (0.5, 6),
+    "grade": (0.5, 7),
+    "generate": (0.5, 8),
+    "gate_support": (0.5, 9),
+    # Offset far enough right that the "supported" label on the straight-through edge
+    # beside it is not covered by this box.
+    "regenerate": (1.3, 10),
+    "answer": (0.5, 11),
+}, shift=0.25, width=720, height=1275,
+    # The skip-retrieval branch jumps eight rows; sent down the right margin so it does
+    # not run through the whole retrieval stack it is bypassing.
+    routes={("gate_retrieve", "generate"): ("right", 150)})
+
+# --- v4 -----------------------------------------------------------------------
+stage("v4", {
+    "query": (1, 0),
+    "hyde": (1, 1),
+    "dense": (0.5, 2),
+    "bm25": (1.5, 2),
+    "fuse": (1, 3),
+    "rerank": (1, 4),
+    "compress": (1, 5),
+    "evaluate": (1, 6),
+    "strips": (0, 7),
+    "web": (2, 7),
+    "generate": (1, 8),
+    "answer": (1, 9),
+}, shift=0.08, width=840, height=1085)
+
+# --- v5 -----------------------------------------------------------------------
+stage("v5", {
+    "query": (0.5, 0),
+    "hyde": (0, 1),
+    "dense": (0, 2),
+    "bm25": (1, 2),
+    "fuse": (0.5, 3),
+    "rerank": (0.5, 4),
+    "compress": (0.5, 5),
+    "sentence": (0.5, 6),
+    "confidence": (0.5, 7),
+    "retrieve_more": (1.35, 8),
+    "revise": (1.35, 9),
+    "answer": (0.5, 10),
+}, shift=0.15, width=860, height=1180,
+    # Both loops climb back to the sentence drafter; stacked at different clearances on
+    # the right so they stay separable.
+    routes={
+        ("confidence", "sentence"): ("right", 190),
+        ("revise", "sentence"): ("right", 46),
+    })
+
+# --- v6 -----------------------------------------------------------------------
+stage("v6", {
+    "query": (0.5, 0),
+    "embed": (0.5, 1),
+    "collapsed": (0.5, 2),
+    "levels": (0.5, 3),
+    "rerank": (0.5, 4),
+    "generate": (0.5, 5),
+    "answer": (0.5, 6),
+}, shift=0.05, width=740, height=800,
+    extras=(("tree", "Cluster + summarise tree", "index", 1.5, 1),),
+    extra_edges=(("tree", "collapsed", "built offline"),))
+
+# --- v7 -----------------------------------------------------------------------
+# The three retrieval branches share row 2 so that all three edges into the fuse node run
+# in the gap between rows. With the flat search a row higher, its edge to fuse turned into
+# a horizontal line straight through the community-summaries box.
+stage("v7", {
+    "query": (1, 0),
+    "seeds": (0, 1),
+    "walk": (0, 2),
+    "global": (1, 2),
+    "vector": (2, 2),
+    "fuse": (1, 3),
+    "rerank": (1, 4),
+    "generate": (1, 5),
+    "answer": (1, 6),
+}, shift=1.0, width=1340, height=800,
+    extras=(
+        ("graph", "Entity + relation graph", "index", -1, 1),
+        ("vectors", "Vector store", "index", 3, 1),
+    ),
+    extra_edges=(
+        ("graph", "walk", "built offline"),
+        ("vectors", "vector", "built offline"),
+    ))
+
+# --- v8 -----------------------------------------------------------------------
+# All five tools sit on one row: any loop back over them has to leave the row's whole
+# width, so both the replan loop and the finish jump run down the right margin.
+stage("v8", {
+    "query": (1.9, 0),
+    "plan": (1.9, 1),
+    "vector_search": (0, 2),
+    "tree_search": (0.95, 2),
+    "graph_query": (1.9, 2),
+    "web_search": (2.85, 2),
+    "calculator": (3.8, 2),
+    "observe": (1.9, 3),
+    "generate": (1.9, 4),
+    "answer": (1.9, 5),
+}, width=1400, height=700, step=237.5,
+    routes={
+        ("plan", "generate"): ("right", 480),
+        ("observe", "plan"): ("right", 570),
+    })
+
+# --- v9 -----------------------------------------------------------------------
+stage("v9", {
+    "query": (0.8, 0),
+    "router": (0.8, 1),
+    "retrieve": (0.8, 2),
+    "guardrail": (0.8, 3),
+    "grade": (0.8, 4),
+    "synthesise": (0.8, 5),
+    "critic": (0.8, 6),
+    "answer": (0.8, 7),
+}, shift=0.25, width=850, height=900)
+
+svgs = sorted(OUT.glob("v*.svg"))
+print("wrote", ", ".join(p.name for p in svgs))
+
+# Rasterise in the same pass. Doing this as a separate step is what left the PNGs behind
+# describing an older version of the SVGs.
+try:
+    import cairosvg
+except ImportError:
+    print("cairosvg not installed; PNGs left untouched and are now stale "
+          "(pip install cairosvg)")
+else:
+    for svg in svgs:
+        cairosvg.svg2png(url=str(svg), write_to=str(svg.with_suffix(".png")), scale=2)
+    print("wrote", ", ".join(p.with_suffix(".png").name for p in svgs))

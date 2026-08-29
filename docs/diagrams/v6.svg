@@ -9,8 +9,7 @@
   </defs>
   <rect width="740" height="800" fill="#ffffff"/>
   <text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">V6 &#183; RAPTOR</text>
-  
-  <text x="40" y="68" font-size="12.5" fill="#64748b">Recursive clustering and summarisation build a tree; retrieval can pull leaves or summaries.</text>
+  <text x="40" y="68" font-size="12.5" fill="#64748b">Query a summarisation tree at every level at once, so overview questions meet overview nodes.</text>
   <path d="M40 748 H700" stroke="#e2e8f0" stroke-width="1"/>
   <circle cx="47" cy="770" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="770" r="2" fill="#475569"/><text x="59" y="774" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">input</text>
   <path d="M98.0 765 H110.0" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106.0" cy="765" r="2" fill="#2563eb"/><path d="M98.0 770 H110.0" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102.0" cy="770" r="2" fill="#2563eb"/><path d="M98.0 775 H110.0" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="107.0" cy="775" r="2" fill="#2563eb"/><text x="116.0" y="774" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">transform</text>
@@ -21,26 +20,21 @@
   <text x="700" y="774" text-anchor="end" font-size="10" fill="#cbd5e1"></text>
   <path d="M287.5 146.0 V190.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M287.5 242.0 V286.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <path d="M537.5 242.0 V264.0 H287.5 V286.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="412.5" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">built offline</text>
-  <text x="412.5" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">built offline</text>
   <path d="M287.5 338.0 V382.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="295.5" y="364.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">all levels</text>
+  <text x="295.5" y="364.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">all levels</text>
   <path d="M287.5 434.0 V478.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M287.5 530.0 V574.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M287.5 626.0 V670.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M537.5 242.0 V264.0 H287.5 V286.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="412.5" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">built offline</text>
+  <text x="412.5" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">built offline</text>
   <g>
     <rect x="183.5" y="94.0" width="208" height="52" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
     <path d="M193.5 94.0 H188.5 A10 10 0 0 0 183.5 104.0 V136.0 A10 10 0 0 0 188.5 146.0 H193.5 Z" fill="#475569"/>
     <circle cx="209.5" cy="120" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="209.5" cy="120" r="2" fill="#475569"/>
     <text x="225.5" y="117" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Query</text>
     <text x="225.5" y="132" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#475569" opacity="0.85">INPUT</text>
-  </g>
-  <g>
-    <rect x="433.5" y="190.0" width="208" height="52" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
-    <path d="M443.5 190.0 H438.5 A10 10 0 0 0 433.5 200.0 V232.0 A10 10 0 0 0 438.5 242.0 H443.5 Z" fill="#4f46e5"/>
-    <ellipse cx="459.5" cy="211.5" rx="6.5" ry="2.6" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M453.0 211.5 V220.5 A6.5 2.6 0 0 0 466.0 220.5 V211.5" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M453.0 216 A6.5 2.6 0 0 0 466.0 216" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="475.5" y="213" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#312e81">Cluster + summarise tree</text>
-    <text x="475.5" y="228" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#4f46e5" opacity="0.85">PREBUILT INDEX</text>
   </g>
   <g>
     <rect x="183.5" y="190.0" width="208" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
@@ -83,5 +77,12 @@
     <path d="M203.5 696 L208.0 700.5 L216.0 691.5" stroke="#16a34a" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="225.5" y="693" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#14532d">Answer</text>
     <text x="225.5" y="708" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#16a34a" opacity="0.85">OUTPUT</text>
+  </g>
+  <g>
+    <rect x="433.5" y="190.0" width="208" height="52" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+    <path d="M443.5 190.0 H438.5 A10 10 0 0 0 433.5 200.0 V232.0 A10 10 0 0 0 438.5 242.0 H443.5 Z" fill="#4f46e5"/>
+    <ellipse cx="459.5" cy="211.5" rx="6.5" ry="2.6" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M453.0 211.5 V220.5 A6.5 2.6 0 0 0 466.0 220.5 V211.5" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M453.0 216 A6.5 2.6 0 0 0 466.0 216" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="475.5" y="213" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#312e81">Cluster + summarise tree</text>
+    <text x="475.5" y="228" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#4f46e5" opacity="0.85">PREBUILT INDEX</text>
   </g>
 </svg>

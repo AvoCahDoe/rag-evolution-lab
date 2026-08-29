@@ -9,7 +9,6 @@
   </defs>
   <rect width="620" height="700" fill="#ffffff"/>
   <text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">V1 &#183; Vanilla RAG</text>
-  
   <text x="40" y="68" font-size="12.5" fill="#64748b">Embed, top-k cosine, stuff the prompt, generate.</text>
   <path d="M40 648 H580" stroke="#e2e8f0" stroke-width="1"/>
   <circle cx="47" cy="670" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="670" r="2" fill="#475569"/><text x="59" y="674" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">input</text>

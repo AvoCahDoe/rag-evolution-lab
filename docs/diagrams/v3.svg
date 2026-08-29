@@ -9,7 +9,6 @@
   </defs>
   <rect width="720" height="1275" fill="#ffffff"/>
   <text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">V3 &#183; Self-RAG</text>
-  
   <text x="40" y="68" font-size="12.5" fill="#64748b">Reflection gates: retrieve-or-not, per-passage relevance, and a support check that can force a rewrite.</text>
   <path d="M40 1223 H680" stroke="#e2e8f0" stroke-width="1"/>
   <circle cx="47" cy="1245" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="1245" r="2" fill="#475569"/><text x="59" y="1249" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">input</text>
@@ -35,13 +34,13 @@
   <path d="M337.5 722.0 V766.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M337.5 818.0 V862.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M337.5 914.0 V958.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <path d="M337.5 1010.0 V1032.0 H462.5 V1054.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
-  <text x="400.0" y="1025.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">unsupported</text>
-  <text x="400.0" y="1025.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">unsupported</text>
+  <path d="M337.5 1010.0 V1032.0 H537.5 V1054.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
+  <text x="437.5" y="1025.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">unsupported</text>
+  <text x="437.5" y="1025.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">unsupported</text>
   <path d="M337.5 1010.0 V1150.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
   <text x="345.5" y="1084.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">supported</text>
   <text x="345.5" y="1084.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">supported</text>
-  <path d="M462.5 1106.0 V1128.0 H337.5 V1150.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M537.5 1106.0 V1128.0 H337.5 V1150.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <g>
     <rect x="233.5" y="94.0" width="208" height="52" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
     <path d="M243.5 94.0 H238.5 A10 10 0 0 0 233.5 104.0 V136.0 A10 10 0 0 0 238.5 146.0 H243.5 Z" fill="#475569"/>
@@ -120,11 +119,11 @@
     <text x="275.5" y="996" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
   </g>
   <g>
-    <rect x="358.5" y="1054.0" width="208" height="52" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
-    <path d="M368.5 1054.0 H363.5 A10 10 0 0 0 358.5 1064.0 V1096.0 A10 10 0 0 0 363.5 1106.0 H368.5 Z" fill="#7c3aed"/>
-    <path d="M384.5 1073 L386.5 1078 L391.5 1080 L386.5 1082 L384.5 1087 L382.5 1082 L377.5 1080 L382.5 1078 Z" fill="#7c3aed"/>
-    <text x="400.5" y="1077" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#4c1d95">Grounded rewrite</text>
-    <text x="400.5" y="1092" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#7c3aed" opacity="0.85">LLM CALL</text>
+    <rect x="433.5" y="1054.0" width="208" height="52" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <path d="M443.5 1054.0 H438.5 A10 10 0 0 0 433.5 1064.0 V1096.0 A10 10 0 0 0 438.5 1106.0 H443.5 Z" fill="#7c3aed"/>
+    <path d="M459.5 1073 L461.5 1078 L466.5 1080 L461.5 1082 L459.5 1087 L457.5 1082 L452.5 1080 L457.5 1078 Z" fill="#7c3aed"/>
+    <text x="475.5" y="1077" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#4c1d95">Grounded rewrite</text>
+    <text x="475.5" y="1092" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#7c3aed" opacity="0.85">LLM CALL</text>
   </g>
   <g>
     <rect x="233.5" y="1150.0" width="208" height="52" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>

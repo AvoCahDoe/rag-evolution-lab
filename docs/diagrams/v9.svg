@@ -8,33 +8,28 @@
     </marker>
   </defs>
   <rect width="850" height="900" fill="#ffffff"/>
-  <text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">V9 &#183; Modular / Multi-Agent RAG</text>
-  
-  <text x="40" y="68" font-size="12.5" fill="#64748b">Specialised agents on a graph, with a guardrail on retrieved content and a critic that overrules a poisoned consensus.</text>
+  <text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">V9 &#183; Modular RAG</text>
+  <text x="40" y="68" font-size="12.5" fill="#64748b">Router, retriever, guardrail, grader, critic and synthesiser as separate agents - and retrieved text is not trusted.</text>
   <path d="M40 848 H810" stroke="#e2e8f0" stroke-width="1"/>
   <circle cx="47" cy="870" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="870" r="2" fill="#475569"/><text x="59" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">input</text>
   <circle cx="102.5" cy="868.5" r="5" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M106.2 872.2 L110.0 876" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="116.0" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">retrieval</text>
-  <ellipse cx="185.8" cy="865.5" rx="6.5" ry="2.6" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M179.3 865.5 V874.5 A6.5 2.6 0 0 0 192.3 874.5 V865.5" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M179.3 870 A6.5 2.6 0 0 0 192.3 870" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="197.8" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">prebuilt index</text>
-  <path d="M298.6 863 L300.6 868 L305.6 870 L300.6 872 L298.6 877 L296.6 872 L291.6 870 L296.6 868 Z" fill="#7c3aed"/><text x="310.6" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">llm call</text>
-  <path d="M374.20000000000005 863 L381.20000000000005 870 L374.20000000000005 877 L367.20000000000005 870 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="386.20000000000005" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">decision</text>
-  <path d="M443.80000000000007 870 L448.30000000000007 874.5 L456.30000000000007 865.5" stroke="#16a34a" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="461.80000000000007" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">output</text>
-  <text x="810" y="874" text-anchor="end" font-size="10" fill="#cbd5e1">dashed = conditional branch</text>
+  <path d="M185.8 863 L187.8 868 L192.8 870 L187.8 872 L185.8 877 L183.8 872 L178.8 870 L183.8 868 Z" fill="#7c3aed"/><text x="197.8" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">llm call</text>
+  <path d="M261.4 863 L268.4 870 L261.4 877 L254.39999999999998 870 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="273.4" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">decision</text>
+  <path d="M331.0 870 L335.5 874.5 L343.5 865.5" stroke="#16a34a" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="349.0" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">output</text>
+  <text x="810" y="874" text-anchor="end" font-size="10" fill="#cbd5e1"></text>
   <path d="M412.5 146.0 V190.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <path d="M412.5 242.0 V264.0 H212.5 V286.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
-  <text x="312.5" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">route</text>
-  <text x="312.5" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">route</text>
-  <path d="M612.5 338.0 V312.0 H212.5 V286.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="412.5" y="305.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">flat / tree / graph</text>
-  <text x="412.5" y="305.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">flat / tree / graph</text>
-  <path d="M212.5 338.0 V360.0 H412.5 V382.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M412.5 242.0 V286.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="420.5" y="268.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">strategy</text>
+  <text x="420.5" y="268.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">strategy</text>
+  <path d="M412.5 338.0 V382.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M412.5 434.0 V478.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <text x="420.5" y="460.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">clean passages</text>
   <text x="420.5" y="460.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">clean passages</text>
   <path d="M412.5 530.0 V574.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <path d="M412.5 626.0 V670.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <path d="M412.5 722.0 V766.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
+  <path d="M412.5 722.0 V766.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
   <text x="420.5" y="748.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">approved or corrected</text>
-  <text x="420.5" y="748.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">approved or corrected</text>
+  <text x="420.5" y="748.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">approved or corrected</text>
   <g>
     <rect x="308.5" y="94.0" width="208" height="52" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
     <path d="M318.5 94.0 H313.5 A10 10 0 0 0 308.5 104.0 V136.0 A10 10 0 0 0 313.5 146.0 H318.5 Z" fill="#475569"/>
@@ -50,24 +45,17 @@
     <text x="350.5" y="228" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
   </g>
   <g>
-    <rect x="108.5" y="286.0" width="208" height="52" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
-    <path d="M118.5 286.0 H113.5 A10 10 0 0 0 108.5 296.0 V328.0 A10 10 0 0 0 113.5 338.0 H118.5 Z" fill="#0d9488"/>
-    <circle cx="133.0" cy="310.5" r="5" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M136.7 314.2 L140.5 318" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="150.5" y="309" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#115e59">Retriever agent</text>
-    <text x="150.5" y="324" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#0d9488" opacity="0.85">RETRIEVAL</text>
-  </g>
-  <g>
-    <rect x="508.5" y="286.0" width="208" height="52" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
-    <path d="M518.5 286.0 H513.5 A10 10 0 0 0 508.5 296.0 V328.0 A10 10 0 0 0 513.5 338.0 H518.5 Z" fill="#4f46e5"/>
-    <ellipse cx="534.5" cy="307.5" rx="6.5" ry="2.6" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M528.0 307.5 V316.5 A6.5 2.6 0 0 0 541.0 316.5 V307.5" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M528.0 312 A6.5 2.6 0 0 0 541.0 312" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="550.5" y="309" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#312e81">Strategy per question type</text>
-    <text x="550.5" y="324" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#4f46e5" opacity="0.85">PREBUILT INDEX</text>
+    <rect x="308.5" y="286.0" width="208" height="52" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <path d="M318.5 286.0 H313.5 A10 10 0 0 0 308.5 296.0 V328.0 A10 10 0 0 0 313.5 338.0 H318.5 Z" fill="#0d9488"/>
+    <circle cx="333.0" cy="310.5" r="5" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M336.7 314.2 L340.5 318" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="350.5" y="309" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#115e59">Retriever agent</text>
+    <text x="350.5" y="324" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#0d9488" opacity="0.85">RETRIEVAL</text>
   </g>
   <g>
     <rect x="308.5" y="382.0" width="208" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
     <path d="M318.5 382.0 H313.5 A10 10 0 0 0 308.5 392.0 V424.0 A10 10 0 0 0 313.5 434.0 H318.5 Z" fill="#d97706"/>
     <path d="M334.5 401 L341.5 408 L334.5 415 L327.5 408 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="350.5" y="405" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Prompt-injection guardrail</text>
+    <text x="350.5" y="405" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Injection guardrail</text>
     <text x="350.5" y="420" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
   </g>
   <g>

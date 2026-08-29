@@ -237,7 +237,7 @@ export default async function StagePage({ params }: { params: Promise<{ id: stri
       {diagram && (
         <Card
           title="Reference diagram"
-          subtitle="The hand-laid version used in the documentation, generated from the same node set."
+          subtitle="The hand-laid version used in the documentation. Its boxes and arrows are read from the same graph_spec as the pipeline above; indigo boxes, where present, are structures built offline at ingestion rather than steps in the query path."
         >
           <div
             className="flex justify-center overflow-x-auto [&_svg]:h-auto [&_svg]:max-w-full"

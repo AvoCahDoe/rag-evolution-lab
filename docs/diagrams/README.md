@@ -16,8 +16,10 @@ a 2x raster for slides and anything that cannot embed SVG.
 | v8 | [v8.svg](v8.svg) | Agentic RAG | built |
 | v9 | [v9.svg](v9.svg) | Modular / Multi-Agent RAG | built |
 
-Every diagram is transcribed from the `graph_spec` of the corresponding module, so a
-change to a stage's node set needs the matching block here updated too.
+Every box, label and arrow is read from the `graph_spec` of the corresponding module at
+render time, so a diagram cannot describe a stage the code no longer implements. Only the
+layout is declared in the generator, keyed by spec node id; if a stage gains, loses or
+renames a node, the generator refuses to run until the layout is updated to match.
 
 ## Reading the diagrams
 
@@ -29,14 +31,15 @@ fire; dashed amber arrows are conditional branches taken on the labelled outcome
 Indigo "prebuilt index" nodes are structures built offline at ingestion rather than
 steps in the query path - the RAPTOR tree and the GraphRAG entity graph.
 
+Indigo boxes are the one thing not in `graph_spec`: they are prebuilt structures, so they
+are declared as `extras` in the generator alongside the layout.
+
 ## Regenerating
 
-Node labels, kinds and edges mirror `backend/architectures/vN_*.py`. Layout coordinates
-are hand-declared, so a new stage needs a new block in the generator.
-
 ```bash
-python docs/diagrams/generate.py                    # writes the SVGs
-python -c "import cairosvg; [cairosvg.svg2png(url=f'docs/diagrams/v{i}.svg', write_to=f'docs/diagrams/v{i}.png', scale=2) for i in range(1,10)]"
+python docs/diagrams/generate.py     # SVGs and, if cairosvg is installed, the 2x PNGs
 ```
 
-`cairosvg` is only needed for the PNG export.
+Both formats are written in the same pass, because generating the PNGs separately is how
+they came to lag a version behind the SVGs. Without `cairosvg` the SVGs are still written
+and the script says so rather than leaving stale PNGs unmentioned.
