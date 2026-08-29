@@ -1,0 +1,46 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Data / local state. All of this is rebuilt by the ingestion pipeline from the committed
+# corpus manifest, so it is derived state rather than source.
+data/runs.db
+data/corpus/*.json
+data/raptor_tree.json
+data/graph.json
+data/local_index/
+qdrant_storage/
+neo4j_data/
+
+# Node / Next
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+
+# Synced into the frontend by scripts/sync-data.mjs at build time, from the committed
+# reports/. architectures.json is the exception: it comes from the Python registry, and the
+# deploy environment has no Python, so that one file is committed.
+frontend/public/data/*
+!frontend/public/data/architectures.json
+
+# Model caches
+.fastembed_cache/
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/

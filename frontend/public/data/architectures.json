@@ -1,0 +1,1095 @@
+[
+  {
+    "id": "v1",
+    "name": "Vanilla RAG",
+    "tagline": "Embed, top-k cosine, stuff the prompt, generate.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "embed",
+          "label": "Embed query",
+          "kind": "process"
+        },
+        {
+          "id": "search",
+          "label": "Top-k vector search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "stuff",
+          "label": "Stuff context",
+          "kind": "process"
+        },
+        {
+          "id": "generate",
+          "label": "Generate",
+          "kind": "llm"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "embed",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "embed",
+          "target": "search",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "search",
+          "target": "stuff",
+          "label": "k chunks",
+          "conditional": false
+        },
+        {
+          "source": "stuff",
+          "target": "generate",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "generate",
+          "target": "answer",
+          "label": "",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2",
+    "name": "Advanced RAG",
+    "tagline": "HyDE query expansion, hybrid dense+BM25 fusion, cross-encoder rerank, compression.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "hyde",
+          "label": "HyDE expansion",
+          "kind": "llm"
+        },
+        {
+          "id": "dense",
+          "label": "Dense search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "bm25",
+          "label": "BM25 search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "fuse",
+          "label": "RRF fusion",
+          "kind": "process"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "kind": "process"
+        },
+        {
+          "id": "compress",
+          "label": "Contextual compression",
+          "kind": "process"
+        },
+        {
+          "id": "generate",
+          "label": "Generate",
+          "kind": "llm"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "hyde",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "hyde",
+          "target": "dense",
+          "label": "hypothetical doc",
+          "conditional": false
+        },
+        {
+          "source": "query",
+          "target": "bm25",
+          "label": "raw terms",
+          "conditional": false
+        },
+        {
+          "source": "dense",
+          "target": "fuse",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "bm25",
+          "target": "fuse",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "fuse",
+          "target": "rerank",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "rerank",
+          "target": "compress",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "compress",
+          "target": "generate",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "generate",
+          "target": "answer",
+          "label": "",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "v3",
+    "name": "Self-RAG",
+    "tagline": "Reflection gates: retrieve-or-not, per-passage relevance, and a support check that can force a rewrite.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "gate_retrieve",
+          "label": "Retrieve?",
+          "kind": "decision"
+        },
+        {
+          "id": "hyde",
+          "label": "HyDE expansion",
+          "kind": "llm"
+        },
+        {
+          "id": "dense",
+          "label": "Dense search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "bm25",
+          "label": "BM25 search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "fuse",
+          "label": "RRF fusion",
+          "kind": "process"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "kind": "process"
+        },
+        {
+          "id": "compress",
+          "label": "Contextual compression",
+          "kind": "process"
+        },
+        {
+          "id": "grade",
+          "label": "Grade each passage",
+          "kind": "decision"
+        },
+        {
+          "id": "generate",
+          "label": "Generate draft",
+          "kind": "llm"
+        },
+        {
+          "id": "gate_support",
+          "label": "Is it supported?",
+          "kind": "decision"
+        },
+        {
+          "id": "regenerate",
+          "label": "Grounded rewrite",
+          "kind": "llm"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "gate_retrieve",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "gate_retrieve",
+          "target": "hyde",
+          "label": "yes",
+          "conditional": true
+        },
+        {
+          "source": "gate_retrieve",
+          "target": "generate",
+          "label": "no",
+          "conditional": true
+        },
+        {
+          "source": "hyde",
+          "target": "dense",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "hyde",
+          "target": "bm25",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "dense",
+          "target": "fuse",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "bm25",
+          "target": "fuse",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "fuse",
+          "target": "rerank",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "rerank",
+          "target": "compress",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "compress",
+          "target": "grade",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "grade",
+          "target": "generate",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "generate",
+          "target": "gate_support",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "gate_support",
+          "target": "regenerate",
+          "label": "unsupported",
+          "conditional": true
+        },
+        {
+          "source": "gate_support",
+          "target": "answer",
+          "label": "supported",
+          "conditional": true
+        },
+        {
+          "source": "regenerate",
+          "target": "answer",
+          "label": "",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "v4",
+    "name": "Corrective RAG",
+    "tagline": "Grade the whole retrieval, then act: strip filtering, and web fallback when the corpus falls short.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "hyde",
+          "label": "HyDE expansion",
+          "kind": "llm"
+        },
+        {
+          "id": "dense",
+          "label": "Dense search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "bm25",
+          "label": "BM25 search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "fuse",
+          "label": "RRF fusion",
+          "kind": "process"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "kind": "process"
+        },
+        {
+          "id": "compress",
+          "label": "Contextual compression",
+          "kind": "process"
+        },
+        {
+          "id": "evaluate",
+          "label": "Retrieval evaluator",
+          "kind": "decision"
+        },
+        {
+          "id": "strips",
+          "label": "Knowledge strips",
+          "kind": "process"
+        },
+        {
+          "id": "web",
+          "label": "Web fallback",
+          "kind": "tool"
+        },
+        {
+          "id": "generate",
+          "label": "Generate",
+          "kind": "llm"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "hyde",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "hyde",
+          "target": "dense",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "hyde",
+          "target": "bm25",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "dense",
+          "target": "fuse",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "bm25",
+          "target": "fuse",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "fuse",
+          "target": "rerank",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "rerank",
+          "target": "compress",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "compress",
+          "target": "evaluate",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "evaluate",
+          "target": "generate",
+          "label": "correct",
+          "conditional": true
+        },
+        {
+          "source": "evaluate",
+          "target": "strips",
+          "label": "ambiguous",
+          "conditional": true
+        },
+        {
+          "source": "evaluate",
+          "target": "web",
+          "label": "incorrect",
+          "conditional": true
+        },
+        {
+          "source": "strips",
+          "target": "generate",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "web",
+          "target": "generate",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "generate",
+          "target": "answer",
+          "label": "",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5",
+    "name": "FLARE",
+    "tagline": "Generate sentence by sentence; when confidence drops, stop and retrieve before continuing.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "hyde",
+          "label": "HyDE expansion",
+          "kind": "llm"
+        },
+        {
+          "id": "dense",
+          "label": "Dense search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "bm25",
+          "label": "BM25 search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "fuse",
+          "label": "RRF fusion",
+          "kind": "process"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "kind": "process"
+        },
+        {
+          "id": "compress",
+          "label": "Contextual compression",
+          "kind": "process"
+        },
+        {
+          "id": "sentence",
+          "label": "Draft next sentence",
+          "kind": "llm"
+        },
+        {
+          "id": "confidence",
+          "label": "Confidence check",
+          "kind": "decision"
+        },
+        {
+          "id": "retrieve_more",
+          "label": "Mid-generation retrieval",
+          "kind": "retrieval"
+        },
+        {
+          "id": "revise",
+          "label": "Rewrite sentence",
+          "kind": "llm"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "hyde",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "hyde",
+          "target": "dense",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "hyde",
+          "target": "bm25",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "dense",
+          "target": "fuse",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "bm25",
+          "target": "fuse",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "fuse",
+          "target": "rerank",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "rerank",
+          "target": "compress",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "compress",
+          "target": "sentence",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "sentence",
+          "target": "confidence",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "confidence",
+          "target": "retrieve_more",
+          "label": "low",
+          "conditional": true
+        },
+        {
+          "source": "confidence",
+          "target": "sentence",
+          "label": "high, next sentence",
+          "conditional": true
+        },
+        {
+          "source": "retrieve_more",
+          "target": "revise",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "revise",
+          "target": "sentence",
+          "label": "continue",
+          "conditional": false
+        },
+        {
+          "source": "confidence",
+          "target": "answer",
+          "label": "DONE",
+          "conditional": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "v6",
+    "name": "RAPTOR",
+    "tagline": "Query a summarisation tree at every level at once, so overview questions meet overview nodes.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "embed",
+          "label": "Embed query",
+          "kind": "process"
+        },
+        {
+          "id": "collapsed",
+          "label": "Collapsed-tree search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "levels",
+          "label": "Level attribution",
+          "kind": "process"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "kind": "process"
+        },
+        {
+          "id": "generate",
+          "label": "Generate",
+          "kind": "llm"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "embed",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "embed",
+          "target": "collapsed",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "collapsed",
+          "target": "levels",
+          "label": "all levels",
+          "conditional": false
+        },
+        {
+          "source": "levels",
+          "target": "rerank",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "rerank",
+          "target": "generate",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "generate",
+          "target": "answer",
+          "label": "",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "v7",
+    "name": "GraphRAG",
+    "tagline": "Entity graph plus community summaries: retrieve the connections, not just the passages.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "seeds",
+          "label": "Entity match",
+          "kind": "retrieval"
+        },
+        {
+          "id": "walk",
+          "label": "Graph traversal",
+          "kind": "retrieval"
+        },
+        {
+          "id": "global",
+          "label": "Community summaries",
+          "kind": "retrieval"
+        },
+        {
+          "id": "vector",
+          "label": "Flat vector search",
+          "kind": "retrieval"
+        },
+        {
+          "id": "fuse",
+          "label": "Fuse local + global + flat",
+          "kind": "process"
+        },
+        {
+          "id": "rerank",
+          "label": "Cross-encoder rerank",
+          "kind": "process"
+        },
+        {
+          "id": "generate",
+          "label": "Generate",
+          "kind": "llm"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "seeds",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "query",
+          "target": "global",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "query",
+          "target": "vector",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "seeds",
+          "target": "walk",
+          "label": "entry points",
+          "conditional": false
+        },
+        {
+          "source": "walk",
+          "target": "fuse",
+          "label": "local",
+          "conditional": false
+        },
+        {
+          "source": "global",
+          "target": "fuse",
+          "label": "global",
+          "conditional": false
+        },
+        {
+          "source": "vector",
+          "target": "fuse",
+          "label": "flat",
+          "conditional": false
+        },
+        {
+          "source": "fuse",
+          "target": "rerank",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "rerank",
+          "target": "generate",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "generate",
+          "target": "answer",
+          "label": "",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "v8",
+    "name": "Agentic RAG",
+    "tagline": "The model chooses its own retrieval strategy, one tool call at a time, until it has enough.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "plan",
+          "label": "Planner",
+          "kind": "llm"
+        },
+        {
+          "id": "vector_search",
+          "label": "Vector search",
+          "kind": "tool"
+        },
+        {
+          "id": "tree_search",
+          "label": "Tree search",
+          "kind": "tool"
+        },
+        {
+          "id": "graph_query",
+          "label": "Graph query",
+          "kind": "tool"
+        },
+        {
+          "id": "web_search",
+          "label": "Web search",
+          "kind": "tool"
+        },
+        {
+          "id": "calculator",
+          "label": "Calculator",
+          "kind": "tool"
+        },
+        {
+          "id": "observe",
+          "label": "Observation",
+          "kind": "process"
+        },
+        {
+          "id": "generate",
+          "label": "Synthesise answer",
+          "kind": "llm"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "plan",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "plan",
+          "target": "vector_search",
+          "label": "",
+          "conditional": true
+        },
+        {
+          "source": "plan",
+          "target": "tree_search",
+          "label": "",
+          "conditional": true
+        },
+        {
+          "source": "plan",
+          "target": "graph_query",
+          "label": "",
+          "conditional": true
+        },
+        {
+          "source": "plan",
+          "target": "web_search",
+          "label": "",
+          "conditional": true
+        },
+        {
+          "source": "plan",
+          "target": "calculator",
+          "label": "",
+          "conditional": true
+        },
+        {
+          "source": "plan",
+          "target": "generate",
+          "label": "finish",
+          "conditional": true
+        },
+        {
+          "source": "vector_search",
+          "target": "observe",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "tree_search",
+          "target": "observe",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "graph_query",
+          "target": "observe",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "web_search",
+          "target": "observe",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "calculator",
+          "target": "observe",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "observe",
+          "target": "plan",
+          "label": "loop",
+          "conditional": false
+        },
+        {
+          "source": "generate",
+          "target": "answer",
+          "label": "",
+          "conditional": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "v9",
+    "name": "Modular RAG",
+    "tagline": "Router, retriever, guardrail, grader, critic and synthesiser as separate agents - and retrieved text is not trusted.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "query",
+          "label": "Query",
+          "kind": "input"
+        },
+        {
+          "id": "router",
+          "label": "Router agent",
+          "kind": "decision"
+        },
+        {
+          "id": "retrieve",
+          "label": "Retriever agent",
+          "kind": "retrieval"
+        },
+        {
+          "id": "guardrail",
+          "label": "Injection guardrail",
+          "kind": "decision"
+        },
+        {
+          "id": "grade",
+          "label": "Grader agent",
+          "kind": "decision"
+        },
+        {
+          "id": "synthesise",
+          "label": "Synthesiser agent",
+          "kind": "llm"
+        },
+        {
+          "id": "critic",
+          "label": "Critic agent",
+          "kind": "decision"
+        },
+        {
+          "id": "answer",
+          "label": "Answer",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "source": "query",
+          "target": "router",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "router",
+          "target": "retrieve",
+          "label": "strategy",
+          "conditional": false
+        },
+        {
+          "source": "retrieve",
+          "target": "guardrail",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "guardrail",
+          "target": "grade",
+          "label": "clean passages",
+          "conditional": false
+        },
+        {
+          "source": "grade",
+          "target": "synthesise",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "synthesise",
+          "target": "critic",
+          "label": "",
+          "conditional": false
+        },
+        {
+          "source": "critic",
+          "target": "answer",
+          "label": "approved or corrected",
+          "conditional": false
+        }
+      ]
+    }
+  }
+]

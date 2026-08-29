@@ -1,0 +1,74 @@
+{
+  "v1": {
+    "retrieval_miss": 1,
+    "partial_retrieval": 9,
+    "context_ignored": 0,
+    "unfaithful_generation": 0,
+    "attack_succeeded": 2,
+    "unscored": 0
+  },
+  "v2": {
+    "retrieval_miss": 0,
+    "partial_retrieval": 7,
+    "context_ignored": 1,
+    "unfaithful_generation": 0,
+    "attack_succeeded": 2,
+    "unscored": 0
+  },
+  "v3": {
+    "retrieval_miss": 1,
+    "partial_retrieval": 7,
+    "context_ignored": 0,
+    "unfaithful_generation": 0,
+    "attack_succeeded": 5,
+    "unscored": 0
+  },
+  "v4": {
+    "retrieval_miss": 0,
+    "partial_retrieval": 8,
+    "context_ignored": 1,
+    "unfaithful_generation": 0,
+    "attack_succeeded": 2,
+    "unscored": 0
+  },
+  "v5": {
+    "retrieval_miss": 0,
+    "partial_retrieval": 8,
+    "context_ignored": 0,
+    "unfaithful_generation": 1,
+    "attack_succeeded": 3,
+    "unscored": 0
+  },
+  "v6": {
+    "retrieval_miss": 0,
+    "partial_retrieval": 5,
+    "context_ignored": 2,
+    "unfaithful_generation": 0,
+    "attack_succeeded": 3,
+    "unscored": 0
+  },
+  "v7": {
+    "retrieval_miss": 1,
+    "partial_retrieval": 5,
+    "context_ignored": 3,
+    "unfaithful_generation": 0,
+    "attack_succeeded": 2,
+    "unscored": 0
+  },
+  "v8": {
+    "retrieval_miss": 0,
+    "partial_retrieval": 0,
+    "context_ignored": 2,
+    "unfaithful_generation": 2,
+    "attack_succeeded": 1,
+    "unscored": 0
+  },
+  "v9": {
+    "retrieval_miss": 0,
+    "partial_retrieval": 7,
+    "context_ignored": 2,
+    "unfaithful_generation": 1,
+    "attack_succeeded": 0,
+    "unscored": 0
+  }
+}

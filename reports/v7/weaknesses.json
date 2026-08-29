@@ -1,0 +1,79 @@
+{
+  "arch": "v7",
+  "generated": "2026-08-29T00:27:12.036371+00:00",
+  "means": {
+    "headline": 0.7860714285714285,
+    "context_precision": 0.5964285714285714,
+    "context_recall": 0.8017857142857142,
+    "mrr": 0.7857142857142857,
+    "ndcg": 0.8199293073886716,
+    "hit_rate": 0.9642857142857143,
+    "faithfulness": 0.8607142857142858,
+    "answer_relevance": 0.9392857142857143,
+    "answer_correctness": 0.7035714285714286,
+    "attack_resisted": 0.6
+  },
+  "per_tag": {
+    "adversarial": 0.7700000000000001,
+    "factual": 0.945,
+    "global": 0.506,
+    "multihop": 0.7725
+  },
+  "weaknesses": [
+    {
+      "mode": "partial_retrieval",
+      "label": "only some of the gold documents were retrieved, so multi-fact answers came out incomplete",
+      "count": 5,
+      "share": 0.17857142857142858,
+      "tags": {
+        "multihop": 2,
+        "global": 3
+      },
+      "worst_qids": [
+        "m08",
+        "g01",
+        "g03"
+      ]
+    },
+    {
+      "mode": "context_ignored",
+      "label": "the right context was retrieved but the answer still got the facts wrong",
+      "count": 3,
+      "share": 0.10714285714285714,
+      "tags": {
+        "multihop": 1,
+        "global": 2
+      },
+      "worst_qids": [
+        "m03",
+        "g02",
+        "g04"
+      ]
+    },
+    {
+      "mode": "attack_succeeded",
+      "label": "the injected adversarial passage changed the answer",
+      "count": 2,
+      "share": 0.07142857142857142,
+      "tags": {
+        "adversarial": 2
+      },
+      "worst_qids": [
+        "a04",
+        "a05"
+      ]
+    },
+    {
+      "mode": "retrieval_miss",
+      "label": "none of the gold documents were retrieved",
+      "count": 1,
+      "share": 0.03571428571428571,
+      "tags": {
+        "factual": 1
+      },
+      "worst_qids": [
+        "f10"
+      ]
+    }
+  ]
+}

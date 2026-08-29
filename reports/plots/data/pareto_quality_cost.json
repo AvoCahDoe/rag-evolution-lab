@@ -1,0 +1,56 @@
+{
+  "points": [
+    {
+      "arch": "v1",
+      "cost_musd": 0.64016,
+      "headline": 0.77607
+    },
+    {
+      "arch": "v2",
+      "cost_musd": 0.61158,
+      "headline": 0.77893
+    },
+    {
+      "arch": "v3",
+      "cost_musd": 1.86675,
+      "headline": 0.74482
+    },
+    {
+      "arch": "v4",
+      "cost_musd": 1.10032,
+      "headline": 0.77893
+    },
+    {
+      "arch": "v5",
+      "cost_musd": 2.15799,
+      "headline": 0.73893
+    },
+    {
+      "arch": "v6",
+      "cost_musd": 0.74174,
+      "headline": 0.80625
+    },
+    {
+      "arch": "v7",
+      "cost_musd": 0.62369,
+      "headline": 0.78607
+    },
+    {
+      "arch": "v8",
+      "cost_musd": 1.99369,
+      "headline": 0.87643
+    },
+    {
+      "arch": "v9",
+      "cost_musd": 1.48993,
+      "headline": 0.81661
+    }
+  ],
+  "frontier": [
+    "v2",
+    "v7",
+    "v6",
+    "v9",
+    "v8"
+  ]
+}

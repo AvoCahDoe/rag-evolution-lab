@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="900" viewBox="0 0 850 900" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="850" height="900" fill="#ffffff"/>
+  <text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">V9 &#183; Modular / Multi-Agent RAG</text>
+  
+  <text x="40" y="68" font-size="12.5" fill="#64748b">Specialised agents on a graph, with a guardrail on retrieved content and a critic that overrules a poisoned consensus.</text>
+  <path d="M40 848 H810" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="47" cy="870" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="870" r="2" fill="#475569"/><text x="59" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">input</text>
+  <circle cx="102.5" cy="868.5" r="5" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M106.2 872.2 L110.0 876" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="116.0" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">retrieval</text>
+  <ellipse cx="185.8" cy="865.5" rx="6.5" ry="2.6" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M179.3 865.5 V874.5 A6.5 2.6 0 0 0 192.3 874.5 V865.5" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M179.3 870 A6.5 2.6 0 0 0 192.3 870" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="197.8" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">prebuilt index</text>
+  <path d="M298.6 863 L300.6 868 L305.6 870 L300.6 872 L298.6 877 L296.6 872 L291.6 870 L296.6 868 Z" fill="#7c3aed"/><text x="310.6" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">llm call</text>
+  <path d="M374.20000000000005 863 L381.20000000000005 870 L374.20000000000005 877 L367.20000000000005 870 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="386.20000000000005" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">decision</text>
+  <path d="M443.80000000000007 870 L448.30000000000007 874.5 L456.30000000000007 865.5" stroke="#16a34a" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="461.80000000000007" y="874" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">output</text>
+  <text x="810" y="874" text-anchor="end" font-size="10" fill="#cbd5e1">dashed = conditional branch</text>
+  <path d="M412.5 146.0 V190.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M412.5 242.0 V264.0 H212.5 V286.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
+  <text x="312.5" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">route</text>
+  <text x="312.5" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">route</text>
+  <path d="M612.5 338.0 V312.0 H212.5 V286.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="412.5" y="305.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">flat / tree / graph</text>
+  <text x="412.5" y="305.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">flat / tree / graph</text>
+  <path d="M212.5 338.0 V360.0 H412.5 V382.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M412.5 434.0 V478.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="420.5" y="460.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">clean passages</text>
+  <text x="420.5" y="460.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8">clean passages</text>
+  <path d="M412.5 530.0 V574.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M412.5 626.0 V670.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M412.5 722.0 V766.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
+  <text x="420.5" y="748.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">approved or corrected</text>
+  <text x="420.5" y="748.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">approved or corrected</text>
+  <g>
+    <rect x="308.5" y="94.0" width="208" height="52" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <path d="M318.5 94.0 H313.5 A10 10 0 0 0 308.5 104.0 V136.0 A10 10 0 0 0 313.5 146.0 H318.5 Z" fill="#475569"/>
+    <circle cx="334.5" cy="120" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="334.5" cy="120" r="2" fill="#475569"/>
+    <text x="350.5" y="117" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Query</text>
+    <text x="350.5" y="132" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#475569" opacity="0.85">INPUT</text>
+  </g>
+  <g>
+    <rect x="308.5" y="190.0" width="208" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <path d="M318.5 190.0 H313.5 A10 10 0 0 0 308.5 200.0 V232.0 A10 10 0 0 0 313.5 242.0 H318.5 Z" fill="#d97706"/>
+    <path d="M334.5 209 L341.5 216 L334.5 223 L327.5 216 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="350.5" y="213" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Router agent</text>
+    <text x="350.5" y="228" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
+  </g>
+  <g>
+    <rect x="108.5" y="286.0" width="208" height="52" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <path d="M118.5 286.0 H113.5 A10 10 0 0 0 108.5 296.0 V328.0 A10 10 0 0 0 113.5 338.0 H118.5 Z" fill="#0d9488"/>
+    <circle cx="133.0" cy="310.5" r="5" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M136.7 314.2 L140.5 318" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="150.5" y="309" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#115e59">Retriever agent</text>
+    <text x="150.5" y="324" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#0d9488" opacity="0.85">RETRIEVAL</text>
+  </g>
+  <g>
+    <rect x="508.5" y="286.0" width="208" height="52" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+    <path d="M518.5 286.0 H513.5 A10 10 0 0 0 508.5 296.0 V328.0 A10 10 0 0 0 513.5 338.0 H518.5 Z" fill="#4f46e5"/>
+    <ellipse cx="534.5" cy="307.5" rx="6.5" ry="2.6" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M528.0 307.5 V316.5 A6.5 2.6 0 0 0 541.0 316.5 V307.5" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M528.0 312 A6.5 2.6 0 0 0 541.0 312" stroke="#4f46e5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="550.5" y="309" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#312e81">Strategy per question type</text>
+    <text x="550.5" y="324" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#4f46e5" opacity="0.85">PREBUILT INDEX</text>
+  </g>
+  <g>
+    <rect x="308.5" y="382.0" width="208" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <path d="M318.5 382.0 H313.5 A10 10 0 0 0 308.5 392.0 V424.0 A10 10 0 0 0 313.5 434.0 H318.5 Z" fill="#d97706"/>
+    <path d="M334.5 401 L341.5 408 L334.5 415 L327.5 408 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="350.5" y="405" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Prompt-injection guardrail</text>
+    <text x="350.5" y="420" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
+  </g>
+  <g>
+    <rect x="308.5" y="478.0" width="208" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <path d="M318.5 478.0 H313.5 A10 10 0 0 0 308.5 488.0 V520.0 A10 10 0 0 0 313.5 530.0 H318.5 Z" fill="#d97706"/>
+    <path d="M334.5 497 L341.5 504 L334.5 511 L327.5 504 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="350.5" y="501" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Grader agent</text>
+    <text x="350.5" y="516" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
+  </g>
+  <g>
+    <rect x="308.5" y="574.0" width="208" height="52" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <path d="M318.5 574.0 H313.5 A10 10 0 0 0 308.5 584.0 V616.0 A10 10 0 0 0 313.5 626.0 H318.5 Z" fill="#7c3aed"/>
+    <path d="M334.5 593 L336.5 598 L341.5 600 L336.5 602 L334.5 607 L332.5 602 L327.5 600 L332.5 598 Z" fill="#7c3aed"/>
+    <text x="350.5" y="597" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#4c1d95">Synthesiser agent</text>
+    <text x="350.5" y="612" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#7c3aed" opacity="0.85">LLM CALL</text>
+  </g>
+  <g>
+    <rect x="308.5" y="670.0" width="208" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <path d="M318.5 670.0 H313.5 A10 10 0 0 0 308.5 680.0 V712.0 A10 10 0 0 0 313.5 722.0 H318.5 Z" fill="#d97706"/>
+    <path d="M334.5 689 L341.5 696 L334.5 703 L327.5 696 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="350.5" y="693" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Critic agent</text>
+    <text x="350.5" y="708" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
+  </g>
+  <g>
+    <rect x="308.5" y="766.0" width="208" height="52" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <path d="M318.5 766.0 H313.5 A10 10 0 0 0 308.5 776.0 V808.0 A10 10 0 0 0 313.5 818.0 H318.5 Z" fill="#16a34a"/>
+    <path d="M328.5 792 L333.0 796.5 L341.0 787.5" stroke="#16a34a" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="350.5" y="789" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#14532d">Answer</text>
+    <text x="350.5" y="804" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#16a34a" opacity="0.85">OUTPUT</text>
+  </g>
+</svg>

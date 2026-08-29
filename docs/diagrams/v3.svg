@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1275" viewBox="0 0 720 1275" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="720" height="1275" fill="#ffffff"/>
+  <text x="40" y="46" font-size="21" font-weight="700" fill="#0f172a">V3 &#183; Self-RAG</text>
+  
+  <text x="40" y="68" font-size="12.5" fill="#64748b">Reflection gates: retrieve-or-not, per-passage relevance, and a support check that can force a rewrite.</text>
+  <path d="M40 1223 H680" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="47" cy="1245" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="1245" r="2" fill="#475569"/><text x="59" y="1249" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">input</text>
+  <path d="M98.0 1240 H110.0" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="106.0" cy="1240" r="2" fill="#2563eb"/><path d="M98.0 1245 H110.0" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="102.0" cy="1245" r="2" fill="#2563eb"/><path d="M98.0 1250 H110.0" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="107.0" cy="1250" r="2" fill="#2563eb"/><text x="116.0" y="1249" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">transform</text>
+  <circle cx="184.3" cy="1243.5" r="5" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M188.0 1247.2 L191.8 1251" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="197.8" y="1249" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">retrieval</text>
+  <path d="M267.6 1238 L269.6 1243 L274.6 1245 L269.6 1247 L267.6 1252 L265.6 1247 L260.6 1245 L265.6 1243 Z" fill="#7c3aed"/><text x="279.6" y="1249" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">llm call</text>
+  <path d="M343.20000000000005 1238 L350.20000000000005 1245 L343.20000000000005 1252 L336.20000000000005 1245 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="355.20000000000005" y="1249" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">decision</text>
+  <path d="M412.80000000000007 1245 L417.30000000000007 1249.5 L425.30000000000007 1240.5" stroke="#16a34a" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="430.80000000000007" y="1249" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">output</text>
+  <text x="680" y="1249" text-anchor="end" font-size="10" fill="#cbd5e1">dashed = conditional branch</text>
+  <path d="M337.5 146.0 V190.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M337.5 242.0 V264.0 H212.5 V286.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
+  <text x="275.0" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">yes</text>
+  <text x="275.0" y="257.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">yes</text>
+  <path d="M441.5 216 H591.5 V888 H441.5" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
+  <text x="597.5" y="552.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">no</text>
+  <text x="597.5" y="552.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">no</text>
+  <path d="M212.5 338.0 V382.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M212.5 338.0 V360.0 H462.5 V382.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M212.5 434.0 V456.0 H337.5 V478.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M462.5 434.0 V456.0 H337.5 V478.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M337.5 530.0 V574.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M337.5 626.0 V670.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M337.5 722.0 V766.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M337.5 818.0 V862.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M337.5 914.0 V958.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M337.5 1010.0 V1032.0 H462.5 V1054.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
+  <text x="400.0" y="1025.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">unsupported</text>
+  <text x="400.0" y="1025.0" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">unsupported</text>
+  <path d="M337.5 1010.0 V1150.0" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowD)"/>
+  <text x="345.5" y="1084.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">supported</text>
+  <text x="345.5" y="1084.0" text-anchor="start" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#d97706">supported</text>
+  <path d="M462.5 1106.0 V1128.0 H337.5 V1150.0" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="233.5" y="94.0" width="208" height="52" rx="10" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <path d="M243.5 94.0 H238.5 A10 10 0 0 0 233.5 104.0 V136.0 A10 10 0 0 0 238.5 146.0 H243.5 Z" fill="#475569"/>
+    <circle cx="259.5" cy="120" r="5.5" stroke="#475569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="259.5" cy="120" r="2" fill="#475569"/>
+    <text x="275.5" y="117" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Query</text>
+    <text x="275.5" y="132" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#475569" opacity="0.85">INPUT</text>
+  </g>
+  <g>
+    <rect x="233.5" y="190.0" width="208" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <path d="M243.5 190.0 H238.5 A10 10 0 0 0 233.5 200.0 V232.0 A10 10 0 0 0 238.5 242.0 H243.5 Z" fill="#d97706"/>
+    <path d="M259.5 209 L266.5 216 L259.5 223 L252.5 216 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="275.5" y="213" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Retrieve?</text>
+    <text x="275.5" y="228" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
+  </g>
+  <g>
+    <rect x="108.5" y="286.0" width="208" height="52" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <path d="M118.5 286.0 H113.5 A10 10 0 0 0 108.5 296.0 V328.0 A10 10 0 0 0 113.5 338.0 H118.5 Z" fill="#7c3aed"/>
+    <path d="M134.5 305 L136.5 310 L141.5 312 L136.5 314 L134.5 319 L132.5 314 L127.5 312 L132.5 310 Z" fill="#7c3aed"/>
+    <text x="150.5" y="309" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#4c1d95">HyDE expansion</text>
+    <text x="150.5" y="324" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#7c3aed" opacity="0.85">LLM CALL</text>
+  </g>
+  <g>
+    <rect x="108.5" y="382.0" width="208" height="52" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <path d="M118.5 382.0 H113.5 A10 10 0 0 0 108.5 392.0 V424.0 A10 10 0 0 0 113.5 434.0 H118.5 Z" fill="#0d9488"/>
+    <circle cx="133.0" cy="406.5" r="5" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M136.7 410.2 L140.5 414" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="150.5" y="405" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#115e59">Dense search</text>
+    <text x="150.5" y="420" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#0d9488" opacity="0.85">RETRIEVAL</text>
+  </g>
+  <g>
+    <rect x="358.5" y="382.0" width="208" height="52" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <path d="M368.5 382.0 H363.5 A10 10 0 0 0 358.5 392.0 V424.0 A10 10 0 0 0 363.5 434.0 H368.5 Z" fill="#0d9488"/>
+    <circle cx="383.0" cy="406.5" r="5" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M386.7 410.2 L390.5 414" stroke="#0d9488" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="400.5" y="405" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#115e59">BM25 search</text>
+    <text x="400.5" y="420" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#0d9488" opacity="0.85">RETRIEVAL</text>
+  </g>
+  <g>
+    <rect x="233.5" y="478.0" width="208" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <path d="M243.5 478.0 H238.5 A10 10 0 0 0 233.5 488.0 V520.0 A10 10 0 0 0 238.5 530.0 H243.5 Z" fill="#2563eb"/>
+    <path d="M253.5 499 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="261.5" cy="499" r="2" fill="#2563eb"/><path d="M253.5 504 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="257.5" cy="504" r="2" fill="#2563eb"/><path d="M253.5 509 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262.5" cy="509" r="2" fill="#2563eb"/>
+    <text x="275.5" y="501" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1e3a8a">RRF fusion</text>
+    <text x="275.5" y="516" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#2563eb" opacity="0.85">TRANSFORM</text>
+  </g>
+  <g>
+    <rect x="233.5" y="574.0" width="208" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <path d="M243.5 574.0 H238.5 A10 10 0 0 0 233.5 584.0 V616.0 A10 10 0 0 0 238.5 626.0 H243.5 Z" fill="#2563eb"/>
+    <path d="M253.5 595 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="261.5" cy="595" r="2" fill="#2563eb"/><path d="M253.5 600 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="257.5" cy="600" r="2" fill="#2563eb"/><path d="M253.5 605 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262.5" cy="605" r="2" fill="#2563eb"/>
+    <text x="275.5" y="597" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1e3a8a">Cross-encoder rerank</text>
+    <text x="275.5" y="612" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#2563eb" opacity="0.85">TRANSFORM</text>
+  </g>
+  <g>
+    <rect x="233.5" y="670.0" width="208" height="52" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <path d="M243.5 670.0 H238.5 A10 10 0 0 0 233.5 680.0 V712.0 A10 10 0 0 0 238.5 722.0 H243.5 Z" fill="#2563eb"/>
+    <path d="M253.5 691 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="261.5" cy="691" r="2" fill="#2563eb"/><path d="M253.5 696 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="257.5" cy="696" r="2" fill="#2563eb"/><path d="M253.5 701 H265.5" stroke="#2563eb" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="262.5" cy="701" r="2" fill="#2563eb"/>
+    <text x="275.5" y="693" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1e3a8a">Contextual compression</text>
+    <text x="275.5" y="708" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#2563eb" opacity="0.85">TRANSFORM</text>
+  </g>
+  <g>
+    <rect x="233.5" y="766.0" width="208" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <path d="M243.5 766.0 H238.5 A10 10 0 0 0 233.5 776.0 V808.0 A10 10 0 0 0 238.5 818.0 H243.5 Z" fill="#d97706"/>
+    <path d="M259.5 785 L266.5 792 L259.5 799 L252.5 792 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="275.5" y="789" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Grade each passage</text>
+    <text x="275.5" y="804" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
+  </g>
+  <g>
+    <rect x="233.5" y="862.0" width="208" height="52" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <path d="M243.5 862.0 H238.5 A10 10 0 0 0 233.5 872.0 V904.0 A10 10 0 0 0 238.5 914.0 H243.5 Z" fill="#7c3aed"/>
+    <path d="M259.5 881 L261.5 886 L266.5 888 L261.5 890 L259.5 895 L257.5 890 L252.5 888 L257.5 886 Z" fill="#7c3aed"/>
+    <text x="275.5" y="885" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#4c1d95">Generate draft</text>
+    <text x="275.5" y="900" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#7c3aed" opacity="0.85">LLM CALL</text>
+  </g>
+  <g>
+    <rect x="233.5" y="958.0" width="208" height="52" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+    <path d="M243.5 958.0 H238.5 A10 10 0 0 0 233.5 968.0 V1000.0 A10 10 0 0 0 238.5 1010.0 H243.5 Z" fill="#d97706"/>
+    <path d="M259.5 977 L266.5 984 L259.5 991 L252.5 984 Z" stroke="#d97706" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="275.5" y="981" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#78350f">Is it supported?</text>
+    <text x="275.5" y="996" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#d97706" opacity="0.85">DECISION</text>
+  </g>
+  <g>
+    <rect x="358.5" y="1054.0" width="208" height="52" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <path d="M368.5 1054.0 H363.5 A10 10 0 0 0 358.5 1064.0 V1096.0 A10 10 0 0 0 363.5 1106.0 H368.5 Z" fill="#7c3aed"/>
+    <path d="M384.5 1073 L386.5 1078 L391.5 1080 L386.5 1082 L384.5 1087 L382.5 1082 L377.5 1080 L382.5 1078 Z" fill="#7c3aed"/>
+    <text x="400.5" y="1077" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#4c1d95">Grounded rewrite</text>
+    <text x="400.5" y="1092" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#7c3aed" opacity="0.85">LLM CALL</text>
+  </g>
+  <g>
+    <rect x="233.5" y="1150.0" width="208" height="52" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <path d="M243.5 1150.0 H238.5 A10 10 0 0 0 233.5 1160.0 V1192.0 A10 10 0 0 0 238.5 1202.0 H243.5 Z" fill="#16a34a"/>
+    <path d="M253.5 1176 L258.0 1180.5 L266.0 1171.5" stroke="#16a34a" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="275.5" y="1173" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#14532d">Answer</text>
+    <text x="275.5" y="1188" font-family="'Segoe UI', Inter, -apple-system, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#16a34a" opacity="0.85">OUTPUT</text>
+  </g>
+</svg>

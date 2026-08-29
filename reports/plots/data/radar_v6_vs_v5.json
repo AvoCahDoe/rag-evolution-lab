@@ -1,0 +1,28 @@
+{
+  "metrics": [
+    "answer_correctness",
+    "faithfulness",
+    "answer_relevance",
+    "context_precision",
+    "context_recall",
+    "mrr"
+  ],
+  "values": {
+    "v5": [
+      0.62857,
+      0.86071,
+      0.9,
+      0.47158,
+      0.72857,
+      0.79796
+    ],
+    "v6": [
+      0.70714,
+      0.95357,
+      0.875,
+      0.71667,
+      0.84464,
+      0.8375
+    ]
+  }
+}

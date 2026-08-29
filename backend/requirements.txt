@@ -1,0 +1,40 @@
+# --- API / core ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+httpx==0.28.1
+openai==1.59.6           # used only as the OpenAI-compatible client for DeepSeek
+tenacity==9.0.0
+
+# --- retrieval ---
+qdrant-client==1.12.2
+rank-bm25==0.2.2
+tiktoken==0.8.0
+
+# Embeddings + reranking run locally (DeepSeek has no embeddings endpoint).
+# GPU path, and the one the committed numbers were produced with. Install torch from
+# the CUDA index first, otherwise pip resolves the CPU build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+sentence-transformers==3.3.1
+# CPU fallback so the lab still runs without a GPU (~100x slower here).
+fastembed==0.5.1
+
+# --- graph (v7) ---
+neo4j==5.27.0
+networkx==3.4.2
+
+# --- clustering (v6) ---
+scikit-learn==1.6.0
+umap-learn==0.5.7
+numpy==2.0.2
+
+# --- plotting / reports ---
+matplotlib==3.10.0
+plotly==5.24.1
+
+# --- dev ---
+pytest==8.3.4
+pytest-asyncio==0.25.1
+ruff==0.8.6

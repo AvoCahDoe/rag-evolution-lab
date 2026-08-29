@@ -1,0 +1,42 @@
+---
+description: The contract every RAG architecture module must satisfy
+alwaysApply: true
+---
+
+# Architecture module contract
+
+Every file in `backend/architectures/vN_*.py` defines exactly one class subclassing
+`backend.core.base.Architecture` and registers it in `backend/architectures/registry.py`.
+
+Required surface:
+
+```python
+class MyArch(Architecture):
+    id = "v1"                  # stable, matches filename prefix
+    name = "Vanilla RAG"
+    tagline = "..."            # one line the UI shows
+    graph_spec = GraphSpec(...)  # static nodes/edges, declared once, for react-flow
+
+    async def run(self, query: str, opts: RunOptions) -> AsyncIterator[Step]:
+        ...
+```
+
+Rules:
+
+- `run` must be an async generator yielding `Step` objects. Never return a bare result.
+- Every node declared in `graph_spec` must emit at least a `start` and a `done` Step
+  using the same `node_id`. The frontend keys its animation off this, so a node that
+  is skipped must still emit a `done` Step with `payload={"skipped": True}`.
+- The final answer is emitted as a `Step` with `stage="generate"`, streamed in
+  `status="update"` deltas, then a terminal `RunResult` Step with
+  `stage="final"` carrying the full answer, contexts used, and trace.
+- All LLM calls go through `backend.core.llm.LLM` so token cost and latency land in
+  the trace automatically. Never instantiate an OpenAI client directly.
+- All embedding calls go through `backend.core.embeddings`. DeepSeek has no
+  embeddings endpoint; embeddings are always local.
+- Reuse the previous stage's components rather than copying them. v2 owns the hybrid
+  retriever; v3-v5 import it. v6/v7 own their index builders; v8/v9 call them as tools.
+
+Stages are not complete until `python -m backend.eval.gate --arch vN` has produced
+`reports/vN/report.md`. A stage's existence must be justified by a named weakness in
+the previous stage's report.

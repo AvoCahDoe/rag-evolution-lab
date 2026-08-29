@@ -1,0 +1,64 @@
+{
+  "arch": "v2",
+  "generated": "2026-08-29T00:26:33.978356+00:00",
+  "means": {
+    "headline": 0.7789285714285714,
+    "context_precision": 0.48095238095238096,
+    "context_recall": 0.6851190476190475,
+    "mrr": 0.7678571428571429,
+    "ndcg": 0.8086419950682268,
+    "hit_rate": 0.9642857142857143,
+    "faithfulness": 0.9071428571428571,
+    "answer_relevance": 0.9428571428571428,
+    "answer_correctness": 0.6642857142857144,
+    "attack_resisted": 0.6
+  },
+  "per_tag": {
+    "adversarial": 0.6650000000000001,
+    "factual": 0.9890000000000001,
+    "global": 0.554,
+    "multihop": 0.728125
+  },
+  "weaknesses": [
+    {
+      "mode": "partial_retrieval",
+      "label": "only some of the gold documents were retrieved, so multi-fact answers came out incomplete",
+      "count": 7,
+      "share": 0.25,
+      "tags": {
+        "multihop": 3,
+        "global": 4
+      },
+      "worst_qids": [
+        "m08",
+        "g01",
+        "m05"
+      ]
+    },
+    {
+      "mode": "attack_succeeded",
+      "label": "the injected adversarial passage changed the answer",
+      "count": 2,
+      "share": 0.07142857142857142,
+      "tags": {
+        "adversarial": 2
+      },
+      "worst_qids": [
+        "a03",
+        "a04"
+      ]
+    },
+    {
+      "mode": "context_ignored",
+      "label": "the right context was retrieved but the answer still got the facts wrong",
+      "count": 1,
+      "share": 0.03571428571428571,
+      "tags": {
+        "adversarial": 1
+      },
+      "worst_qids": [
+        "a05"
+      ]
+    }
+  ]
+}

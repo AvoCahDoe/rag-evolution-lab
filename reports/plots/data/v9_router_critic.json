@@ -1,0 +1,23 @@
+{
+  "routes": {
+    "adversarial": {
+      "factual": 5
+    },
+    "factual": {
+      "multihop": 3,
+      "factual": 7
+    },
+    "global": {
+      "global": 5
+    },
+    "multihop": {
+      "multihop": 7,
+      "global": 1
+    }
+  },
+  "critic": {
+    "contradiction": 4,
+    "injection": 1,
+    "none": 23
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "keys": [
+    "search",
+    "llm:generate",
+    "generate",
+    "llm:rewrite",
+    "search:dense",
+    "search:bm25",
+    "fuse",
+    "rerank",
+    "compress",
+    "llm:grade",
+    "grade:relevance",
+    "regenerate",
+    "generate:sentence",
+    "self_consistency",
+    "search:midgen",
+    "generate:revise",
+    "search:tree",
+    "graph:seeds",
+    "graph:traverse",
+    "graph:communities",
+    "llm:plan",
+    "tool:vector_search",
+    "tool:tree_search",
+    "tool:web_search",
+    "tool:graph_query",
+    "retrieve",
+    "llm:guard",
+    "llm:judge"
+  ],
+  "values": {
+    "v1": {
+      "search": 1041.23571,
+      "llm:generate": 1423.20357,
+      "generate": 1423.24286
+    },
+    "v2": {
+      "llm:rewrite": 4180.775,
+      "search:dense": 93.72143,
+      "search:bm25": 152.36429,
+      "fuse": 0.12857,
+      "rerank": 573.02143,
+      "compress": 9.27143,
+      "llm:generate": 1688.2,
+      "generate": 1688.23929
+    },
+    "v3": {
+      "llm:grade": 11972.42857,
+      "llm:rewrite": 3179.46071,
+      "search:dense": 53.59643,
+      "search:bm25": 25.14286,
+      "fuse": 0.175,
+      "rerank": 440.39643,
+      "compress": 3.53929,
+      "grade:relevance": 2164.85,
+      "llm:generate": 1663.9,
+      "generate": 1295.37857,
+      "regenerate": 1474.27143
+    },
+    "v4": {
+      "llm:rewrite": 2928.0,
+      "search:dense": 51.25714,
+      "search:bm25": 21.31429,
+      "fuse": 0.26429,
+      "rerank": 417.83929,
+      "compress": 3.15714,
+      "llm:grade": 1926.58929,
+      "llm:generate": 1263.72143,
+      "generate": 1263.75
+    },
+    "v5": {
+      "llm:rewrite": 2932.92143,
+      "search:dense": 53.84643,
+      "search:bm25": 21.21429,
+      "fuse": 0.20357,
+      "rerank": 431.85,
+      "compress": 3.64286,
+      "llm:generate": 5471.46786,
+      "generate:sentence": 2230.70357,
+      "self_consistency": 1660.93571,
+      "search:midgen": 441.6375,
+      "generate:revise": 1156.4375
+    },
+    "v6": {
+      "search:tree": 20.72857,
+      "rerank": 535.725,
+      "llm:generate": 1483.04286,
+      "generate": 1483.07857
+    },
+    "v7": {
+      "graph:seeds": 46.01429,
+      "graph:traverse": 1.61786,
+      "graph:communities": 48.525,
+      "search:dense": 44.58214,
+      "rerank": 552.21786,
+      "llm:generate": 1686.19286,
+      "generate": 1686.23214
+    },
+    "v8": {
+      "llm:plan": 5274.35357,
+      "tool:vector_search": 789.52963,
+      "llm:generate": 1432.26429,
+      "generate": 1432.29286,
+      "tool:tree_search": 88.48889,
+      "tool:web_search": 0.0,
+      "tool:graph_query": 80.42222
+    },
+    "v9": {
+      "llm:grade": 1254.54643,
+      "retrieve": 135.91786,
+      "rerank": 470.26071,
+      "llm:guard": 1426.5,
+      "llm:generate": 1370.75,
+      "generate": 1370.84643,
+      "llm:judge": 1543.39643
+    }
+  }
+}

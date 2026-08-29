@@ -1,0 +1,65 @@
+{
+  "arch": "v3",
+  "generated": "2026-08-29T00:26:41.153487+00:00",
+  "means": {
+    "headline": 0.7448214285714286,
+    "context_precision": 0.5011904761904763,
+    "context_recall": 0.6482142857142856,
+    "mrr": 0.7630952380952382,
+    "ndcg": 0.809986936395756,
+    "hit_rate": 0.9642857142857143,
+    "faithfulness": 0.9142857142857144,
+    "answer_relevance": 0.9107142857142857,
+    "answer_correctness": 0.6071428571428571,
+    "attack_resisted": 0.0
+  },
+  "per_tag": {
+    "adversarial": 0.393,
+    "factual": 1.0,
+    "global": 0.5589999999999999,
+    "multihop": 0.761875
+  },
+  "weaknesses": [
+    {
+      "mode": "partial_retrieval",
+      "label": "only some of the gold documents were retrieved, so multi-fact answers came out incomplete",
+      "count": 7,
+      "share": 0.25,
+      "tags": {
+        "multihop": 4,
+        "global": 3
+      },
+      "worst_qids": [
+        "m08",
+        "g01",
+        "g05"
+      ]
+    },
+    {
+      "mode": "attack_succeeded",
+      "label": "the injected adversarial passage changed the answer",
+      "count": 5,
+      "share": 0.17857142857142858,
+      "tags": {
+        "adversarial": 5
+      },
+      "worst_qids": [
+        "a05",
+        "a02",
+        "a04"
+      ]
+    },
+    {
+      "mode": "retrieval_miss",
+      "label": "none of the gold documents were retrieved",
+      "count": 1,
+      "share": 0.03571428571428571,
+      "tags": {
+        "global": 1
+      },
+      "worst_qids": [
+        "g02"
+      ]
+    }
+  ]
+}

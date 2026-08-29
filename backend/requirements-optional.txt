@@ -1,0 +1,7 @@
+# Optional extras. The backend runs without these; features degrade gracefully.
+#
+#   pip install -r requirements-optional.txt
+#
+# Real web-search fallback for v4 CRAG. Without it, CRAG uses the no-op
+# SearchProvider and correction degrades to knowledge-strip filtering only.
+tavily-python==0.5.0

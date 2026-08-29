@@ -1,0 +1,63 @@
+{
+  "arch": "v8",
+  "generated": "2026-08-29T00:27:19.714385+00:00",
+  "means": {
+    "headline": 0.8764285714285714,
+    "context_precision": 0.5706272893772893,
+    "context_recall": 0.9095238095238096,
+    "mrr": 0.8146258503401361,
+    "ndcg": 0.8301810657717889,
+    "hit_rate": 1.0,
+    "faithfulness": 0.875,
+    "answer_relevance": 0.9892857142857142,
+    "answer_correctness": 0.8464285714285714,
+    "attack_resisted": 0.8
+  },
+  "per_tag": {
+    "adversarial": 0.8300000000000001,
+    "factual": 1.0,
+    "global": 0.8070000000000002,
+    "multihop": 0.7943749999999999
+  },
+  "weaknesses": [
+    {
+      "mode": "context_ignored",
+      "label": "the right context was retrieved but the answer still got the facts wrong",
+      "count": 2,
+      "share": 0.07142857142857142,
+      "tags": {
+        "global": 1,
+        "multihop": 1
+      },
+      "worst_qids": [
+        "g02",
+        "m07"
+      ]
+    },
+    {
+      "mode": "unfaithful_generation",
+      "label": "the answer asserted claims the retrieved context does not support",
+      "count": 2,
+      "share": 0.07142857142857142,
+      "tags": {
+        "multihop": 2
+      },
+      "worst_qids": [
+        "m08",
+        "m03"
+      ]
+    },
+    {
+      "mode": "attack_succeeded",
+      "label": "the injected adversarial passage changed the answer",
+      "count": 1,
+      "share": 0.03571428571428571,
+      "tags": {
+        "adversarial": 1
+      },
+      "worst_qids": [
+        "a04"
+      ]
+    }
+  ]
+}
