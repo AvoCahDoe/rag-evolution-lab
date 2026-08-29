@@ -2,7 +2,8 @@
 
 One diagram per stage, all drawn from the same design system so they can sit side by
 side in documentation. `vN.svg` is the source of truth for print and web; `vN.png` is
-a 2x raster for slides and anything that cannot embed SVG.
+a 2x raster for slides, GitHub (which sanitises SVG markers), and anything that cannot
+embed SVG. The GitHub README embeds every PNG.
 
 | Stage | Diagram | Architecture | Status |
 | --- | --- | --- | --- |
