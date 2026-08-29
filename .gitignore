@@ -30,6 +30,10 @@ out/
 .vercel/
 *.tsbuildinfo
 
+# Written by `next dev` on every start, from next.config's agentRules.
+frontend/AGENTS.md
+frontend/CLAUDE.md
+
 # Synced into the frontend by scripts/sync-data.mjs at build time, from the committed
 # reports/. architectures.json is the exception: it comes from the Python registry, and the
 # deploy environment has no Python, so that one file is committed.
